@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://formiguia.com.br/sitemap.xml
