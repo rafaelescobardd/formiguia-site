@@ -1,6 +1,6 @@
 # Formiguia no ar: passo a passo
 
-O site já está no GitHub: **github.com/rafaelescobardd/formiguia-site**. O GitHub Pages está ligado (branch `main`, pasta raiz) com o domínio `formiguia.com.br`. Faltam três coisas, todas feitas por vocês:
+O site está no repositório **github.com/rafaelescobardd/formiguia-site** (privado por enquanto). No dia de publicar: deixar o repositório público, ligar o GitHub Pages (Settings → Pages → branch `main`, pasta `/ (root)`) e preencher o domínio `formiguia.com.br`. Depois disso faltam três coisas:
 
 1. **Domínio:** apontar o `formiguia.com.br` para o GitHub no registro.br. Leva uns 10 minutos.
 2. **Formulários:** criar a planilha que recebe os pedidos e as avaliações. Leva uns 15 minutos, na conta Google da Formiguia.
@@ -13,8 +13,8 @@ O site já está no GitHub: **github.com/rafaelescobardd/formiguia-site**. O Git
 Hoje o `formiguia.com.br` usa o DNS do próprio registro.br (`a.auto.dns.br` e `b.auto.dns.br`) e a zona está vazia. É só criar as entradas abaixo.
 
 1. Entre em **registro.br** e abra o domínio **formiguia.com.br**.
-2. Na parte de **DNS**, clique em **Editar zona** ou **Configurar zona DNS**. O nome do botão muda um pouco conforme a versão do painel.
-   - Se aparecer a opção "Utilizar os servidores DNS do Registro.br", mantenha essa.
+2. Na seção **DNS** (onde aparece "Você está utilizando os servidores DNS do Registro.br"), clique em **Configurar zona DNS**.
+   - Se aparecer o aviso "servidores DNS em transição", tudo bem: ele só diz que ainda não dá para trocar para servidores **externos**. A zona do próprio registro.br pode ser editada normalmente.
 3. Crie estas **9 entradas** com **Nova entrada** ou **Adicionar entrada**:
 
 | Tipo  | Nome (deixe vazio = domínio raiz) | Valor |
