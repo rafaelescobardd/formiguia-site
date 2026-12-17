@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /backend/
 
 Sitemap: https://formiguia.com.br/sitemap.xml
