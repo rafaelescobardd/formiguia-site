@@ -45,6 +45,15 @@ var ABAS = {
   }
 };
 
+/* E-mail automático para quem pede orçamento.
+   RESPOSTA_AUTOMATICA: true liga, false desliga.
+   MODELO_RESPOSTA: "recibo", "carta" ou "vitrine" (veja as prévias com enviarPrevias()). */
+var RESPOSTA_AUTOMATICA = false;
+var MODELO_RESPOSTA = "recibo";
+var SITE = "https://formiguia.com.br";
+var WHATSAPP = "5561995723201";
+var INSTAGRAM = "https://www.instagram.com/formiguia.editorial/";
+
 var SITUACOES = ["Novo", "Em conversa", "Orçamento enviado", "Fechado", "Não seguiu"];
 
 /* ================= Recebimento ================= */
@@ -79,6 +88,9 @@ function doPost(e) {
     aba.getRange(linha, 1, 1, cfg.campos.length).setValues([cfg.campos.map(function (c) { return c ? limpar_(d[c]) : ""; })]);
 
     try { avisar_(tipo, d); } catch (mailErr) { console.error(mailErr); }
+    if (tipo === "orcamento" && RESPOSTA_AUTOMATICA && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || "")) {
+      try { responderCliente_(d, MODELO_RESPOSTA); } catch (mailErr2) { console.error(mailErr2); }
+    }
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -309,6 +321,108 @@ function avisar_(tipo, d) {
       name: "Site Formiguia"
     });
   }
+}
+
+/* ================= E-mail para quem pediu orçamento ================= */
+
+var RESPOSTA_ASSUNTO = {
+  recibo: "Recebemos seu pedido de orçamento ✦ Formiguia Editorial",
+  carta: "Seu livro chegou até a gente ✦",
+  vitrine: "Pedido recebido! Enquanto isso, conheça alguns livros ✦"
+};
+
+function responderCliente_(d, modelo) {
+  modelo = RESPOSTA_ASSUNTO[modelo] ? modelo : "recibo";
+  MailApp.sendEmail({
+    to: d.email,
+    subject: RESPOSTA_ASSUNTO[modelo],
+    body: respostaTexto_(d),
+    htmlBody: respostaHtml_(modelo, d),
+    replyTo: AVISAR_EMAIL,
+    name: "Formiguia Editorial"
+  });
+}
+
+/* Envia os três modelos para o e-mail da Formiguia, com dados de exemplo, para comparar no Gmail. */
+function enviarPrevias() {
+  var exemplo = { nome: "Ana Souza", email: AVISAR_EMAIL, titulo: "O jardim das horas", servicos: "Revisão e preparação, Capa, Diagramação", genero: "Romance" };
+  Object.keys(RESPOSTA_ASSUNTO).forEach(function (m) {
+    MailApp.sendEmail({ to: AVISAR_EMAIL, subject: "[Prévia " + m + "] " + RESPOSTA_ASSUNTO[m], body: respostaTexto_(exemplo), htmlBody: respostaHtml_(m, exemplo), name: "Formiguia Editorial" });
+  });
+}
+
+function primeiroNome_(n) { return String(n || "").trim().split(/\s+/)[0] || "autor(a)"; }
+
+function respostaTexto_(d) {
+  return "Oi, " + primeiroNome_(d.nome) + "!\n\nRecebemos seu pedido de orçamento" + (d.titulo ? " para \"" + d.titulo + "\"" : "") +
+    ". Vamos ler com carinho e responder por escrito, sem compromisso.\n\nSe quiser adiantar a conversa, fale com a gente no WhatsApp: https://wa.me/" + WHATSAPP +
+    "\n\nFormiguia Editorial\n" + SITE;
+}
+
+function respostaHtml_(modelo, d) {
+  var F = "font-family:'Trebuchet MS',Arial,Helvetica,sans-serif;";
+  var nome = esc_(primeiroNome_(d.nome));
+  var livro = d.titulo ? "<b>“" + esc_(d.titulo) + "”</b>" : "seu livro";
+  var img = SITE + "/assets/img/email/";
+  var zap = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Oi! Acabei de pedir um orçamento pelo site" + (d.titulo ? " (" + d.titulo + ")" : "") + ".");
+  var botao = function (txt, href, fundo, cor) {
+    return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td style="background:' + fundo + ';border:2px solid #1a0d33;border-radius:12px;box-shadow:3px 3px 0 #1a0d33">' +
+      '<a href="' + href + '" style="display:inline-block;padding:13px 22px;white-space:nowrap;' + F + 'font-size:15px;font-weight:bold;color:' + cor + ';text-decoration:none">' + txt + '</a></td></tr></table>';
+  };
+  var topo = '<tr><td style="background:#1a0d33;padding:18px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+    '<td style="' + F + 'color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:-0.5px">formiguia<span style="display:block;font-size:10px;letter-spacing:3px;color:#ecff8a">EDITORIAL</span></td>' +
+    '<td align="right"><img src="' + img + 'formiga.png" width="34" alt="" style="display:block;border:0"></td></tr></table></td></tr>';
+  var resumo = (d.titulo || d.servicos) ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7ecfc;border:2px solid #1a0d33;border-radius:14px;margin:22px 0"><tr><td style="padding:16px 20px;' + F + 'font-size:14px;color:#1a0d33;line-height:1.6">' +
+    '<span style="font-size:11px;letter-spacing:2px;color:#5b23d1;font-weight:bold">SEU PEDIDO</span><br>' +
+    (d.titulo ? "Livro: <b>" + esc_(d.titulo) + "</b><br>" : "") + (d.servicos ? "Serviços: " + esc_(d.servicos) : "") + '</td></tr></table>' : "";
+  var rodape = '<tr><td style="padding:20px 28px;background:#ecc8f8;' + F + 'font-size:12px;color:#4a3a6b;line-height:1.6;text-align:center">' +
+    'Formiguia Editorial · <a href="' + SITE + '" style="color:#5b23d1">formiguia.com.br</a> · <a href="' + INSTAGRAM + '" style="color:#5b23d1">@formiguia.editorial</a><br>' +
+    'Você recebeu este e-mail porque pediu um orçamento no nosso site. É só responder para falar com a gente.</td></tr>';
+  var miolo;
+
+  if (modelo === "carta") {
+    miolo = '<tr><td style="padding:34px 32px 8px;' + F + 'color:#1a0d33">' +
+      '<p style="margin:0 0 6px;font-size:13px;letter-spacing:2px;color:#5b23d1;font-weight:bold">PEDIDO RECEBIDO</p>' +
+      '<h1 style="margin:0 0 18px;font-size:30px;line-height:1.15;letter-spacing:-0.5px">Oi, ' + nome + '! Seu livro chegou até a gente <span style="color:#8c52ff">✦</span></h1>' +
+      '<p style="margin:0 0 14px;font-size:16px;line-height:1.65">Que alegria receber ' + livro + '. Sabemos o quanto custa tirar uma história da gaveta, e queremos que você se sinta acompanhado(a) em cada passo daqui pra frente.</p>' +
+      '<p style="margin:0 0 14px;font-size:16px;line-height:1.65">Agora a gente lê o que você mandou com calma e volta com um orçamento por escrito, explicando cada serviço. Sem compromisso, sem letras miúdas.</p>' +
+      '<p style="margin:0 0 26px;font-size:16px;line-height:1.65">Se quiser contar mais sobre o livro antes disso, é só responder este e-mail.</p>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:14px"><img src="' + img + 'formiga.png" width="58" alt="" style="display:block;border:0"></td>' +
+      '<td style="vertical-align:middle;' + F + 'font-size:15px;line-height:1.4"><b>Com carinho,</b><br>Equipe Formiguia</td></tr></table></td></tr>' +
+      '<tr><td style="padding:26px 32px 34px">' + botao("Conversar no WhatsApp", zap, "#ecff8a", "#1a0d33") + '</td></tr>';
+  } else if (modelo === "vitrine") {
+    var capa = function (arq, alt) { return '<td width="33%" style="padding:0 6px" align="center"><a href="' + SITE + '/#livros"><img src="' + img + arq + '" width="150" alt="' + alt + '" style="display:block;width:100%;max-width:150px;height:auto;border:2px solid #1a0d33;border-radius:6px"></a></td>'; };
+    miolo = '<tr><td style="padding:32px 32px 0;' + F + 'color:#1a0d33">' +
+      '<h1 style="margin:0 0 14px;font-size:28px;line-height:1.15;letter-spacing:-0.5px">Pedido recebido, ' + nome + '! <span style="color:#8c52ff">✦</span></h1>' +
+      '<p style="margin:0;font-size:16px;line-height:1.65">Obrigado por pensar na Formiguia para ' + livro + '. Vamos analisar seu material e responder com um orçamento por escrito.</p>' + resumo +
+      '<p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;color:#5b23d1;font-weight:bold">ENQUANTO ISSO</p>' +
+      '<p style="margin:0 0 16px;font-size:20px;font-weight:bold;line-height:1.3">Alguns livros que saíram da gaveta com a gente</p></td></tr>' +
+      '<tr><td style="padding:0 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
+      capa("capa-desagua-em-mim.jpg", "Deságua em Mim") + capa("capa-cravo-e-rosa.jpg", "Se eu fosse cravo e você rosa") + capa("capa-strandy-woody.jpg", "Strandy Woody") +
+      '</tr></table></td></tr>' +
+      '<tr><td style="padding:26px 32px 34px"><table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td style="padding:0 6px">' + botao("Ver todos os livros", SITE + "/#livros", "#8c52ff", "#ffffff") +
+      '</td><td style="padding:0 6px">' + botao("WhatsApp", zap, "#ecff8a", "#1a0d33") + '</td></tr></table></td></tr>';
+  } else {
+    var passo = function (n, cor, tit, txt) {
+      return '<tr><td width="44" style="vertical-align:top;padding:0 14px 16px 0"><div style="width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;background:' + cor + ';border:2px solid #1a0d33;' + F + 'font-weight:bold;font-size:16px;color:#1a0d33">' + n + '</div></td>' +
+        '<td style="vertical-align:top;padding:0 0 16px;' + F + 'font-size:15px;line-height:1.55;color:#1a0d33"><b>' + tit + '</b><br><span style="color:#4a3a6b">' + txt + '</span></td></tr>';
+    };
+    miolo = '<tr><td style="padding:32px 32px 6px;' + F + 'color:#1a0d33">' +
+      '<span style="display:inline-block;background:#ecff8a;border:2px solid #1a0d33;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:bold;letter-spacing:1px">✓ PEDIDO RECEBIDO</span>' +
+      '<h1 style="margin:16px 0 12px;font-size:28px;line-height:1.15;letter-spacing:-0.5px">Obrigado, ' + nome + '!</h1>' +
+      '<p style="margin:0;font-size:16px;line-height:1.65">Recebemos seu pedido de orçamento para ' + livro + '. Veja o que acontece agora:</p>' + resumo +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+      passo(1, "#ff8fde", "A gente lê seu material", "Olhamos com atenção o que você contou sobre o livro e os serviços que escolheu.") +
+      passo(2, "#7fd8ff", "Você recebe um orçamento por escrito", "Com cada serviço explicado, o valor e o prazo. Se faltar alguma informação, a gente pergunta.") +
+      passo(3, "#ecff8a", "Você decide, sem pressa", "Não há compromisso. Se fizer sentido, combinamos os próximos passos juntos.") +
+      '</table></td></tr>' +
+      '<tr><td style="padding:10px 32px 34px;' + F + 'text-align:center"><p style="margin:0 0 14px;font-size:14px;color:#4a3a6b">Ficou com alguma dúvida? Responda este e-mail ou chame a gente:</p>' + botao("Conversar no WhatsApp", zap, "#ecff8a", "#1a0d33") + '</td></tr>';
+  }
+
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>' +
+    '<body style="margin:0;padding:0;background:#ecc8f8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ecc8f8"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf9;border:2px solid #1a0d33;border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 #1a0d33">' +
+    topo + miolo + rodape + '</table></td></tr></table></body></html>';
 }
 
 function json_(o) {

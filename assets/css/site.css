@@ -38,8 +38,8 @@ h3{font-weight:600}
 .tape--y{background:rgba(236,255,138,.78)}
 .mark{position:relative;display:inline-block;z-index:0}
 .mark::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.04em;height:.34em;background:var(--lime);z-index:-1;transform:skew(-8deg) rotate(-1deg);border-radius:4px}
-.circled{position:relative;display:inline-block;white-space:nowrap}
-.circled svg{position:absolute;left:-7%;top:-16%;width:114%;height:132%;pointer-events:none;overflow:visible}
+.circled{position:relative;display:inline-block;white-space:nowrap;isolation:isolate;margin-inline:.14em .08em}
+.circled svg{position:absolute;left:-10%;top:-10%;width:120%;height:128%;z-index:-1;pointer-events:none;overflow:visible}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 .8125rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--vio-txt)}
 .eyebrow::before{content:"";width:18px;height:2.5px;background:currentColor;border-radius:2px}
 .lead{font-size:1.1875rem;color:var(--mute);max-width:34em}
@@ -93,7 +93,7 @@ h3{font-weight:600}
 /* ---------- Topo ---------- */
 .hero{padding-block:clamp(40px,6vw,80px) clamp(64px,8vw,104px)}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.12}
 .hero__note{display:inline-block;font:700 clamp(1.5rem,2.4vw,2rem)/1.15 var(--hand);color:var(--vio-txt);margin-top:14px;transform:rotate(-2deg)}
 .hero .lead{margin-top:16px}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
