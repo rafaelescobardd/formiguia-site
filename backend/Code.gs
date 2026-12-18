@@ -326,16 +326,16 @@ function avisar_(tipo, d) {
 /* ================= E-mail para quem pediu orçamento ================= */
 
 var RESPOSTA_ASSUNTO = {
-  recibo: "Recebemos seu pedido de orçamento ✦ Formiguia Editorial",
-  carta: "Seu livro chegou até a gente ✦",
-  vitrine: "Pedido recebido! Enquanto isso, conheça alguns livros ✦"
+  recibo: "Recebemos seu pedido de orçamento",
+  carta: "Recebemos seu pedido de orçamento",
+  vitrine: "Recebemos seu pedido de orçamento"
 };
 
 function responderCliente_(d, modelo) {
   modelo = RESPOSTA_ASSUNTO[modelo] ? modelo : "recibo";
   MailApp.sendEmail({
     to: d.email,
-    subject: RESPOSTA_ASSUNTO[modelo],
+    subject: RESPOSTA_ASSUNTO[modelo] + (d.titulo ? " para \"" + String(d.titulo).slice(0, 80) + "\"" : "") + " | Formiguia Editorial",
     body: respostaTexto_(d),
     htmlBody: respostaHtml_(modelo, d),
     replyTo: AVISAR_EMAIL,
@@ -371,7 +371,7 @@ function respostaHtml_(modelo, d) {
   };
   var topo = '<tr><td style="background:#1a0d33;padding:18px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' +
     '<td style="' + F + 'color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:-0.5px">formiguia<span style="display:block;font-size:10px;letter-spacing:3px;color:#ecff8a">EDITORIAL</span></td>' +
-    '<td align="right"><img src="' + img + 'formiga.png" width="34" alt="" style="display:block;border:0"></td></tr></table></td></tr>';
+    '</tr></table></td></tr>';
   var resumo = (d.titulo || d.servicos) ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7ecfc;border:2px solid #1a0d33;border-radius:14px;margin:22px 0"><tr><td style="padding:16px 20px;' + F + 'font-size:14px;color:#1a0d33;line-height:1.6">' +
     '<span style="font-size:11px;letter-spacing:2px;color:#5b23d1;font-weight:bold">SEU PEDIDO</span><br>' +
     (d.titulo ? "Livro: <b>" + esc_(d.titulo) + "</b><br>" : "") + (d.servicos ? "Serviços: " + esc_(d.servicos) : "") + '</td></tr></table>' : "";

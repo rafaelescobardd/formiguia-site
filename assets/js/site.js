@@ -106,7 +106,7 @@
   }
 
   var SUCCESS = {
-    orcamento: "<strong>Pedido recebido!</strong><br>Obrigada por confiar sua história à Formiguia. Vamos ler com carinho e responder por e-mail ou WhatsApp com os próximos passos.",
+    orcamento: "<strong>Pedido recebido!</strong><br>Obrigada por confiar sua história à Formiguia. Vamos ler com carinho e responder por e-mail ou WhatsApp com os próximos passos.<br><small>Enviamos uma confirmação para o seu e-mail. Se não encontrar, confira a caixa de spam e marque como “não é spam”, para nossas respostas chegarem certinho.</small>",
     avaliacao: "<strong>Obrigada pela avaliação!</strong><br>Cada resposta ajuda a Formiguia a cuidar melhor dos próximos livros."
   };
 
@@ -155,17 +155,10 @@
   });
 })();
 
-/* Faixa de lançamento: no celular, mostra só o começo da sinopse até a pessoa pedir o resto. */
+/* Faixa de lançamento: mostra só o começo da sinopse até a pessoa pedir o resto. */
 (function () {
   var syn = document.querySelector(".launch__syn"), btn = document.querySelector(".launch__more");
   if (!syn || !btn) return;
-  var mq = window.matchMedia("(max-width: 860px)");
-  function sync() {
-    var aberto = btn.getAttribute("aria-expanded") === "true";
-    btn.hidden = !mq.matches || aberto;
-    syn.classList.toggle("is-closed", mq.matches && !aberto);
-  }
-  btn.addEventListener("click", function () { btn.setAttribute("aria-expanded", "true"); sync(); });
-  (mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync));
-  sync();
+  syn.classList.add("is-closed"); btn.hidden = false;
+  btn.addEventListener("click", function () { syn.classList.remove("is-closed"); btn.setAttribute("aria-expanded", "true"); btn.hidden = true; });
 })();

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 520">
+  <defs>
+    <path id="f" d="M0 0 C 26 -22, 92 -26, 150 0 C 92 26, 26 22, 0 0 Z"/>
+    <path id="g" d="M0 0 C 20 -14, 70 -18, 112 0 C 70 18, 20 14, 0 0 Z"/>
+  </defs>
+  <!-- folha larga (tipo costela-de-adão) -->
+  <g transform="translate(-40 520) rotate(-58)">
+    <path d="M0 0 C 60 -120, 240 -150, 330 -40 C 250 40, 90 70, 0 0 Z" fill="#3f4229" stroke="#c4ae62" stroke-width="1.4" stroke-opacity=".5"/>
+    <path d="M0 0 C 110 -40, 220 -50, 330 -40" fill="none" stroke="#a8955a" stroke-width="2" stroke-opacity=".7"/>
+    <g stroke="#a8955a" stroke-width="1.3" stroke-opacity=".55" fill="none" opacity=".9">
+      <path d="M70 -22 C 80 -60, 95 -85, 120 -100"/><path d="M140 -34 C 150 -70, 170 -100, 200 -118"/><path d="M210 -42 C 225 -70, 245 -90, 270 -98"/>
+      <path d="M70 -22 C 90 4, 110 18, 130 24"/><path d="M150 -36 C 170 -6, 190 8, 220 12"/><path d="M230 -42 C 250 -20, 270 -12, 295 -14"/>
+    </g>
+  </g>
+  <!-- fronde de palmeira -->
+  <g transform="translate(10 520)">
+    <path d="M0 0 C 40 -140, 120 -260, 250 -330" fill="none" stroke="#6b6640" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#4b4e33" stroke="#c4ae62" stroke-width="1.2" stroke-opacity=".55">
+      <use href="#f" transform="translate(30 -90) rotate(-120)"/><use href="#f" transform="translate(30 -90) rotate(-20)"/>
+      <use href="#f" transform="translate(70 -170) rotate(-125)"/><use href="#f" transform="translate(70 -170) rotate(-25)"/>
+      <use href="#g" transform="translate(120 -240) rotate(-130)"/><use href="#g" transform="translate(120 -240) rotate(-28)"/>
+      <use href="#g" transform="translate(180 -295) rotate(-135)"/><use href="#g" transform="translate(180 -295) rotate(-30)"/>
+    </g>
+  </g>
+  <!-- folhas soltas mais claras na frente -->
+  <g fill="#5d6545" stroke="#d4bf72" stroke-width="1.2" stroke-opacity=".6" opacity=".9">
+    <use href="#f" transform="translate(0 420) rotate(-35) scale(1.25)"/>
+    <use href="#g" transform="translate(40 470) rotate(-8) scale(1.3)"/>
+  </g>
+  <g fill="#71806a" opacity=".6">
+    <use href="#g" transform="translate(-10 360) rotate(-62)"/>
+  </g>
+</svg>

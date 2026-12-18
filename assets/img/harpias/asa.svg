@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600">
+  <defs>
+    <g id="p" fill="none" stroke="#d4bf72" stroke-width="1.6" stroke-linecap="round">
+      <path d="M0 0 L0 -250"/>
+      <path d="M0 -250 C 22 -205, 26 -120, 14 -40 L0 -10 C -14 -40, -24 -120, 0 -250 Z"/>
+      <path d="M0 -60 L12 -78 M0 -100 L16 -122 M0 -140 L17 -164 M0 -180 L14 -204 M0 -60 L-12 -78 M0 -100 L-15 -122 M0 -140 L-16 -164 M0 -180 L-12 -204" opacity=".8"/>
+    </g>
+  </defs>
+  <g transform="translate(300 560)">
+    <use href="#p" transform="rotate(-80)"/><use href="#p" transform="rotate(-66) scale(1.05)"/><use href="#p" transform="rotate(-52) scale(1.1)"/>
+    <use href="#p" transform="rotate(-38) scale(1.14)"/><use href="#p" transform="rotate(-24) scale(1.18)"/><use href="#p" transform="rotate(-10) scale(1.2)"/>
+    <use href="#p" transform="rotate(4) scale(1.2)"/><use href="#p" transform="rotate(18) scale(1.18)"/><use href="#p" transform="rotate(32) scale(1.14)"/>
+    <use href="#p" transform="rotate(46) scale(1.1)"/><use href="#p" transform="rotate(60) scale(1.05)"/><use href="#p" transform="rotate(74)"/>
+    <circle r="40" fill="none" stroke="#d4bf72" stroke-width="1.6"/>
+    <circle r="54" fill="none" stroke="#d4bf72" stroke-width=".8" stroke-dasharray="2 6"/>
+  </g>
+</svg>
