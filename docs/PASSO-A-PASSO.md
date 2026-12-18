@@ -112,7 +112,8 @@ Se o app da Web parar de responder, o site não perde pedidos: a pessoa vê um b
 
 Além da planilha, a Formiguia tem um **painel só dela**: uma página com os números do período, gráficos de pedidos por mês, situação de cada pedido, serviços e gêneros mais pedidos, NPS, notas por aspecto, comentários e depoimentos autorizados.
 
-- Fica no projeto **Formiguia - Painel interno** do Apps Script (código em [`backend/painel/`](../backend/painel/)) e está publicado como app da Web com acesso **Somente eu**: só quem estiver logado como contatoformiguia@gmail.com consegue abrir.
+- **Como abrir:** na planilha, menu **✦ Formiguia → Abrir painel**. Ele abre numa janela por cima da planilha, usando a mesma conta que abriu a planilha, então funciona mesmo com várias contas Google logadas no navegador. O código fica no projeto **Formiguia - Painel na planilha** (Extensões → Apps Script, dentro da planilha), copiado de [`backend/painel/`](../backend/painel/).
+- Também existe um endereço próprio (projeto **Formiguia - Painel interno**, acesso **Somente eu**), mas ele só abre quando a conta da Formiguia é a primeira conta logada no navegador.
 - Dá para mudar a **Situação** de um pedido e escrever **anotações** direto no painel. Tudo é salvo na planilha.
 - A planilha continua sendo o arquivo de verdade. O painel só lê e escreve nela.
 
