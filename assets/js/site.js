@@ -43,6 +43,19 @@
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {}); else done();
   });
 
+  /* ---------- Card de serviço -> marca o serviço no formulário ---------- */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-servicos]"); if (!a) return;
+    var form = document.querySelector('form[data-form="orcamento"]'); if (!form) return;
+    a.getAttribute("data-servicos").split("|").forEach(function (v) {
+      var box = form.querySelector('input[name="servicos"][value="' + v + '"]');
+      if (box && !box.checked) {
+        box.checked = true;
+        var lab = box.closest("label"); lab.classList.remove("is-flash"); void lab.offsetWidth; lab.classList.add("is-flash");
+      }
+    });
+  });
+
   /* ---------- Formulários ---------- */
   var started = Date.now();
 

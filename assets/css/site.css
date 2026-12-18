@@ -330,3 +330,32 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .wa:hover{transform:translate(-2px,-2px)}
 .wa svg{width:26px;height:26px}
 @media (max-width:560px){.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.wa{padding:0;width:58px;justify-content:center}}
+
+/* ---------- Refinamentos (rodada 2) ---------- */
+.cta-line{margin-top:clamp(36px,5vw,52px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;
+  background:var(--paper);border:2.5px dashed var(--ink);padding:18px 22px}
+.cta-line p{font-size:1.0625rem;max-width:40em}
+.service__go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:12px 20px;border-top:var(--line);
+  font:600 .875rem/1.2 var(--disp);text-decoration:none;color:var(--ink);background:var(--paper);transition:background .15s}
+.service__go:hover{background:var(--lime)}
+.service__go span{font-size:1.1rem}
+.mission__statement{margin:14px auto 0;max-width:17em;font:800 clamp(1.6rem,3.8vw,3.1rem)/1.12 var(--disp);letter-spacing:-.03em;text-wrap:balance}
+.mission .eyebrow{justify-content:center}
+.faq__more{margin-top:8px;padding:14px 4px 0;font-weight:600}
+.faq__more a{color:var(--vio-txt);text-underline-offset:3px}
+.chips label.is-flash span{animation:flash 1.2s ease}
+@keyframes flash{30%{transform:scale(1.08);box-shadow:var(--shadow-s)}}
+@media (max-width:960px){.header__cta .btn{display:inline-flex}}
+@media (max-width:479px){
+  .lg-only{display:none}
+  .menu-btn__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .menu-btn{padding:8px 11px}
+  .header .wrap{gap:10px}
+  .brand b{font-size:1rem}
+  .header__cta .btn{padding:10px 14px}
+}
+@media (max-width:860px){
+  .board{max-width:340px;aspect-ratio:auto;height:auto}
+  .board__cover,.board__note{display:none}
+  .board__ant{position:relative;left:auto;top:auto;width:78%;margin:0 auto}
+}
