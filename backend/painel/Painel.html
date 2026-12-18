@@ -122,7 +122,7 @@ a{color:var(--vio-d)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-var MODO='<?!= modo ?>';if(MODO.indexOf("<?")===0)MODO="web";
+var MODO='<?!= modo ?>';if(MODO.charAt(0)==="<")MODO="web";
 
 (function(){
 var SIT_COR={"Novo":"#ecff8a","Em conversa":"#7fd8ff","Orçamento enviado":"#d9c2ff","Fechado":"#9ef0b4","Não seguiu":"#ffc9d6"};
