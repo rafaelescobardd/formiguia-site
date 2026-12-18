@@ -122,6 +122,8 @@ a{color:var(--vio-d)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+var MODO='<?!= modo ?>';if(MODO.indexOf("<?")===0)MODO="web";
+
 (function(){
 var SIT_COR={"Novo":"#ecff8a","Em conversa":"#7fd8ff","Orçamento enviado":"#d9c2ff","Fechado":"#9ef0b4","Não seguiu":"#ffc9d6"};
 var SERV_COR=["#8c52ff","#ff8fde","#7fd8ff","#ffd29a","#ecff8a","#9ef0b4","#d9c2ff","#ffc9d6"];
@@ -154,7 +156,7 @@ function carregar(){
 
 function desenhar(){
   var d=DADOS, orc=d.orcamentos, ava=d.avaliacoes;
-  $("#sheet").href=d.planilha; $("#when").textContent="Atualizado às "+new Date(d.agora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  if(MODO==="planilha"){var sb=$("#sheet");sb.textContent="Fechar";sb.removeAttribute("target");sb.onclick=function(e){e.preventDefault();google.script.host.close();};}else $("#sheet").href=d.planilha; $("#when").textContent="Atualizado às "+new Date(d.agora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
   var o=orc.filter(noPeriodo), a=ava.filter(noPeriodo);
   var porSit={};d.situacoes.forEach(function(s){porSit[s]=0;});o.forEach(function(x){porSit[x.situacao]=(porSit[x.situacao]||0)+1;});
   var decididos=porSit["Fechado"]+porSit["Não seguiu"], taxa=decididos?Math.round(porSit["Fechado"]/decididos*100):null;
@@ -218,7 +220,7 @@ function pedido(x){
     '<div class="order__main"><h3>'+esc(x.titulo||"(sem título)")+'</h3><p>'+esc(x.nome)+(x.genero?" · "+esc(x.genero):"")+(x.paginas?" · "+esc(x.paginas)+" pág.":"")+'</p>'+
     '<div class="order__chips">'+lista(x.servicos).map(function(s){return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</div></div>'+
     '<div class="order__side"><select class="sit" aria-label="Situação do pedido" style="--c:'+(SIT_COR[x.situacao]||"#fff")+'">'+DADOS.situacoes.map(function(s){return '<option'+(s===x.situacao?" selected":"")+'>'+esc(s)+'</option>';}).join("")+'</select>'+
-    '<div class="order__acts">'+(zap?'<a class="btn btn--sm" href="https://wa.me/'+zap+'" target="_blank" rel="noopener">WhatsApp</a>':'')+(x.email?'<a class="btn btn--sm" href="mailto:'+esc(x.email)+'?subject='+encodeURIComponent("Orçamento: "+(x.titulo||"seu livro"))+'">E-mail</a>':'')+'</div></div></div>'+
+    '<div class="order__acts">'+(zap?'<a class="btn btn--sm" href="https://wa.me/'+zap+'" target="_blank" rel="noopener">WhatsApp</a>':'')+(x.email?'<a class="btn btn--sm" href="mailto:'+esc(x.email)+'?subject='+encodeURIComponent("Orçamento: "+(x.titulo||"seu livro"))+'" target="_blank">E-mail</a>':'')+'</div></div></div>'+
     '<details><summary>Ver sobre o livro e anotações</summary><div class="order__more"><div><h4>Sobre o livro</h4><p>'+esc(x.sinopse||"—")+'</p><h4 style="margin-top:10px">Contato</h4><p>'+esc(x.email)+(x.whatsapp?"\n"+esc(x.whatsapp):"")+'</p></div>'+
     '<div><h4>Anotações da equipe</h4><textarea class="notes" aria-label="Anotações">'+esc(x.anotacoes)+'</textarea><button class="btn btn--sm btn--vio save" type="button" style="margin-top:8px">Salvar anotação</button> <span class="saved">salvo ✓</span></div></div></details></article>';
 }

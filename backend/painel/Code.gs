@@ -1,14 +1,30 @@
 /**
  * Formiguia Editorial — Painel interno (só a conta da Formiguia abre).
  * Lê a planilha dos formulários do site e mostra números, gráficos, pedidos e avaliações.
- * Publicado como App da Web: Executar como "Eu", acesso "Somente eu".
+ * Abre pelo menu "✦ Formiguia → Abrir painel" da planilha (projeto ligado à planilha).
+ * Também pode ser publicado como App da Web: Executar como "Eu", acesso "Somente eu".
  */
 var PLANILHA_ID = "1pYWfOzo1zegvwCR1obbZ557tJLGSgT1qvKA03lRdUU0";
 var LINHA_CABECALHO = 3;
 var SITUACOES = ["Novo", "Em conversa", "Orçamento enviado", "Fechado", "Não seguiu"];
 
+/* Menu "Formiguia" dentro da planilha: abre o painel numa janela por cima dela.
+   Assim ele usa a mesma conta que abriu a planilha (bom para quem tem várias contas Google). */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("✦ Formiguia").addItem("Abrir painel", "abrirPainel").addToUi();
+}
+
+function abrirPainel() {
+  var t = HtmlService.createTemplateFromFile("Painel");
+  t.modo = "planilha";
+  var html = t.evaluate().setWidth(1500).setHeight(900);
+  SpreadsheetApp.getUi().showModalDialog(html, "Painel · Formiguia Editorial");
+}
+
 function doGet() {
-  return HtmlService.createTemplateFromFile("Painel").evaluate()
+  var t = HtmlService.createTemplateFromFile("Painel");
+  t.modo = "web";
+  return t.evaluate()
     .setTitle("Painel · Formiguia Editorial")
     .addMetaTag("viewport", "width=device-width, initial-scale=1")
     .setFaviconUrl("https://formiguia.com.br/assets/img/favicon.png");
