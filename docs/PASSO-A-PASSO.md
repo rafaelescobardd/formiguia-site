@@ -1,10 +1,13 @@
 # Formiguia no ar: passo a passo
 
-O site está no repositório **github.com/rafaelescobardd/formiguia-site** (privado por enquanto). No dia de publicar: deixar o repositório público, ligar o GitHub Pages (Settings → Pages → branch `main`, pasta `/ (root)`) e preencher o domínio `formiguia.com.br`. Depois disso faltam três coisas:
+O site está no ar em **formiguia.com.br**, servido pelo GitHub Pages a partir do repositório público **github.com/rafaelescobardd/formiguia-site** (branch `main`, pasta raiz).
 
-1. **Domínio:** apontar o `formiguia.com.br` para o GitHub no registro.br. Leva uns 10 minutos.
-2. **Formulários:** criar a planilha que recebe os pedidos e as avaliações. Leva uns 15 minutos, na conta Google da Formiguia.
-3. **HTTPS:** ligar o cadeado no GitHub, depois que o domínio funcionar.
+Situação em 18/12/2026:
+
+1. **Domínio:** ✅ feito. As entradas de DNS estão no registro.br e já respondem.
+2. **Formulários:** ✅ feito. Planilha, e-mails de aviso e app da Web publicados na conta da Formiguia, testados pelo site.
+3. **HTTPS:** ⏳ esperando o GitHub gerar o certificado (até 24 h depois que o DNS funcionou). Veja a parte 3.
+4. **E-mail automático para quem pede orçamento:** pronto, mas **desligado** até a dona escolher o modelo e o texto. Veja a parte 2.
 
 ---
 
@@ -74,36 +77,36 @@ Quem pede orçamento ou responde à pesquisa gera uma **linha numa planilha do G
 - No e-mail de orçamento, é só clicar em **Responder** para escrever direto para a pessoa.
 - Só a Formiguia tem acesso à planilha. Nada fica guardado no GitHub.
 
-A planilha tem três abas:
-- **Orçamentos:** data, nome, e-mail, WhatsApp, livro, gênero, páginas, serviços, sinopse e uma coluna **Situação** para vocês marcarem (Novo, Respondido, Fechado…).
+A planilha **Formiguia · Site (orçamentos e avaliações)** fica no Google Drive da conta contatoformiguia@gmail.com, com as cores e fontes da marca. Ela tem três abas:
+- **Painel:** pedidos no total e no mês, quantos estão em cada situação, taxa de fechamento, NPS e médias da pesquisa. Atualiza sozinho.
 - **Avaliações:** nota de 0 a 10, o grupo calculado automaticamente (Promotor, Neutro ou Detrator), notas de 1 a 5 por aspecto, comentários e se a pessoa autoriza o depoimento.
-- **Resumo:** número de respostas, **NPS** e médias. Atualiza sozinho.
+- **Orçamentos:** data, nome, e-mail, WhatsApp, livro, gênero, páginas, serviços, sinopse, uma coluna **Situação** com lista colorida (Novo, Em conversa, Orçamento enviado, Fechado, Não seguiu) e uma coluna livre de **Anotações**.
 
-Enquanto esta parte não estiver pronta, o site continua funcionando: ao enviar o formulário, a pessoa vê um botão para mandar tudo pelo WhatsApp.
+Não apague as linhas 1 a 3 de cada aba (título e cabeçalho). Para limpar um pedido de teste, selecione as células e aperte Delete.
 
-### Montar (fazer logado na conta Google da Formiguia)
+### Onde fica o código
 
-1. Acesse **sheets.new** e dê o nome **Formiguia – Site** à planilha.
-2. No menu, clique em **Extensões**, depois em **Apps Script**.
-3. Apague o que estiver no editor. Cole todo o conteúdo do arquivo [`backend/Code.gs`](../backend/Code.gs) e clique no ícone de disquete para **salvar**.
-4. Na barra de cima, escolha a função **`configurar`** e clique em **Executar**.
-   - O Google pede autorização. Escolha a conta da Formiguia.
-   - Se aparecer "O Google não verificou este app", clique em **Avançado** e depois em **Acessar (não seguro)**. O aviso é normal: o script é de vocês mesmos.
-   - Permita os acessos (planilha e envio de e-mail).
-   - Volte à planilha: as abas **Orçamentos**, **Avaliações** e **Resumo** foram criadas.
-5. No Apps Script, clique em **Implantar**, depois em **Nova implantação**.
-   - Clique na engrenagem ao lado de "Selecionar tipo" e escolha **App da Web**.
-   - **Executar como:** Eu (contatoformiguia@gmail.com).
-   - **Quem pode acessar:** Qualquer pessoa.
-   - Clique em **Implantar** e **copie o URL do app da Web**. Ele termina em `/exec`.
-6. Coloque esse endereço no site:
-   - **Opção fácil:** me mande o endereço e eu atualizo.
-   - **Opção manual:** no GitHub, abra `assets/js/config.js` e clique no lápis (✏️). Cole o endereço entre as aspas de `endpoint: ""`, assim: `endpoint: "https://script.google.com/macros/s/…/exec"`. Depois clique em **Commit changes**. O site se atualiza em cerca de 1 minuto.
-7. **Teste:** envie um pedido de orçamento de mentira pelo site. Confira se a linha apareceu na planilha e se o e-mail chegou. Depois apague a linha de teste.
+O código está em [`backend/Code.gs`](../backend/Code.gs) e num projeto do Apps Script chamado **Formiguia - Formulários do site**, na mesma conta (script.google.com → Meus projetos). O projeto abre a planilha pelo ID que está no começo do código e já está publicado como **app da Web** (executa como a Formiguia, acesso de qualquer pessoa). O endereço que termina em `/exec` está em `assets/js/config.js`.
 
-**Se mudar o código depois:** use **Implantar** → **Gerenciar implantações** → lápis → **Versão: Nova versão** → **Implantar**. Assim o endereço continua o mesmo. Se você criar uma *nova implantação*, o endereço muda e precisa ser atualizado no `config.js`.
+Funções que dá para rodar no editor (escolha na barra de cima e clique em **Executar**):
+- `configurar`: refaz a formatação das abas e o Painel. Não apaga dados.
+- `testar`: manda um pedido e uma avaliação de mentira. Apague as linhas depois.
+- `enviarPrevias`: manda os três modelos do e-mail automático para contatoformiguia@gmail.com, para ver como ficam no Gmail.
 
-O Gmail gratuito envia até 100 e-mails por dia por script. É bem mais do que o site deve receber.
+### E-mail automático para quem pede orçamento
+
+Quando ligado, quem pede orçamento recebe na hora um e-mail com a cara da Formiguia, confirmando o pedido. Há três modelos (as prévias estão no Artifact, aba **E-mails**):
+- **recibo:** confirma o pedido e explica os três próximos passos;
+- **carta:** texto mais pessoal, assinado pela equipe;
+- **vitrine:** confirma e mostra três livros feitos pela Formiguia.
+
+Para ligar, no começo do código troque `var RESPOSTA_AUTOMATICA = false;` por `true` e, se quiser, `MODELO_RESPOSTA` para `"carta"` ou `"vitrine"`. Os textos ficam na função `respostaHtml_`. Depois salve e publique uma nova versão (abaixo).
+
+**Se mudar o código:** **Implantar** → **Gerenciar implantações** → lápis → **Versão: Nova versão** → **Implantar**. Assim o endereço continua o mesmo. Se você criar uma *nova implantação*, o endereço muda e precisa ser atualizado no `config.js`.
+
+O Gmail gratuito envia até 100 e-mails por dia por script. Cada pedido gasta 1 (aviso) ou 2 (aviso + resposta automática). É bem mais do que o site deve receber.
+
+Se o app da Web parar de responder, o site não perde pedidos: a pessoa vê um botão para mandar tudo pelo WhatsApp.
 
 ---
 
