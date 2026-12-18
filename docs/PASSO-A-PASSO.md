@@ -7,7 +7,7 @@ Situação em 18/12/2026:
 1. **Domínio:** ✅ feito. As entradas de DNS estão no registro.br e já respondem.
 2. **Formulários:** ✅ feito. Planilha, e-mails de aviso e app da Web publicados na conta da Formiguia, testados pelo site.
 3. **HTTPS:** ⏳ esperando o GitHub gerar o certificado (até 24 h depois que o DNS funcionou). Veja a parte 3.
-4. **E-mail automático para quem pede orçamento:** pronto, mas **desligado** até a dona escolher o modelo e o texto. Veja a parte 2.
+4. **E-mail automático para quem pede orçamento:** ✅ ligado, com o modelo **carta**. Veja a parte 2.
 
 ---
 
@@ -100,7 +100,7 @@ Quando ligado, quem pede orçamento recebe na hora um e-mail com a cara da Formi
 - **carta:** texto mais pessoal, assinado pela equipe;
 - **vitrine:** confirma e mostra três livros feitos pela Formiguia.
 
-Para ligar, no começo do código troque `var RESPOSTA_AUTOMATICA = false;` por `true` e, se quiser, `MODELO_RESPOSTA` para `"carta"` ou `"vitrine"`. Os textos ficam na função `respostaHtml_`. Depois salve e publique uma nova versão (abaixo).
+Está ligado com o modelo **carta**. Para desligar, no começo do código troque `var RESPOSTA_AUTOMATICA = true;` por `false`. Para trocar de modelo, mude `MODELO_RESPOSTA` para `"recibo"` ou `"vitrine"`. Os textos ficam na função `respostaHtml_`. Depois salve e publique uma nova versão (abaixo).
 
 **Se mudar o código:** **Implantar** → **Gerenciar implantações** → lápis → **Versão: Nova versão** → **Implantar**. Assim o endereço continua o mesmo. Se você criar uma *nova implantação*, o endereço muda e precisa ser atualizado no `config.js`.
 

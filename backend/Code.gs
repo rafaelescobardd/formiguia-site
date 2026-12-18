@@ -48,8 +48,8 @@ var ABAS = {
 /* E-mail automático para quem pede orçamento.
    RESPOSTA_AUTOMATICA: true liga, false desliga.
    MODELO_RESPOSTA: "recibo", "carta" ou "vitrine" (veja as prévias com enviarPrevias()). */
-var RESPOSTA_AUTOMATICA = false;
-var MODELO_RESPOSTA = "recibo";
+var RESPOSTA_AUTOMATICA = true;
+var MODELO_RESPOSTA = "carta";
 var SITE = "https://formiguia.com.br";
 var WHATSAPP = "5561995723201";
 var INSTAGRAM = "https://www.instagram.com/formiguia.editorial/";
