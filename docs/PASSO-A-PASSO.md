@@ -156,3 +156,11 @@ Já está no site:
 - **Textos pequenos:** no GitHub, abra o arquivo (`index.html`), clique no lápis, edite e clique em **Commit changes**. O site atualiza em cerca de 1 minuto.
 - **Novos livros no portfólio:** coloque a capa em `.webp` dentro de `assets/img/`, copie um bloco `<li class="book">` em `index.html` e troque título, autor e cores.
 - **O site antigo do Canva:** quando o novo estiver no ar, atualizem o link na bio do Instagram para **formiguia.com.br**.
+
+### Trocar o livro da faixa de lançamento
+
+A faixa fica em `index.html`, na seção `id="lancamento"`, logo depois da abertura. Para destacar outro livro:
+1. Troque a capa em `assets/img/capa-cancao-das-harpias.webp` (ou crie outro arquivo e ajuste o `src`) e o fundo desfocado `assets/img/cancao-fundo.webp`.
+2. No HTML, troque título, autora, sinopse, link da Amazon, as seis cores da paleta e o crédito da capa.
+3. As cores da faixa (fundo, texto, dourado) ficam no começo do bloco `.launch` em `assets/css/site.css`. Mude para a paleta do novo livro.
+4. Se o título pedir outra fonte, troque `Cinzel` na regra `.launch__title` e no link das fontes do Google no `<head>`.
