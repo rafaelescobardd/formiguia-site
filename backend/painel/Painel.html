@@ -123,6 +123,7 @@ a{color:var(--vio-d)}
 
 <script>
 var MODO='<?!= modo ?>';if(MODO.charAt(0)==="<")MODO="web";
+var DADOS_B64='<?!= dadosB64 ?>';if(DADOS_B64.charAt(0)==="<")DADOS_B64="";
 
 (function(){
 var SIT_COR={"Novo":"#ecff8a","Em conversa":"#7fd8ff","Orçamento enviado":"#d9c2ff","Fechado":"#9ef0b4","Não seguiu":"#ffc9d6"};
@@ -148,15 +149,18 @@ function hbars(pares,cores,max){if(!pares.length)return '<p class="empty">Nada p
   return pares.map(function(p,i){var c=Array.isArray(cores)?cores[i%cores.length]:(cores&&cores[p[0]])||"#8c52ff";
     return '<div class="hbar"><span>'+esc(p[0])+'</span><div class="hbar__t"><i style="width:'+Math.round(p[1]/max*100)+'%;--c:'+c+'"></i></div><b>'+p[1]+'</b></div>';}).join("");}
 
+var SO_LEITURA=MODO==="planilha";
 function carregar(){
   $("#app").innerHTML='<div class="loading">carregando o painel…</div>';
+  if(DADOS_B64){try{var bin=atob(DADOS_B64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);DADOS=JSON.parse(new TextDecoder().decode(u));DADOS_B64="";desenhar();return;}catch(e){$("#app").innerHTML='<div class="demo">Não consegui ler os dados: '+esc(e.message)+'</div>';return;}}
+  if(SO_LEITURA){if(google.script.host)google.script.host.close();return;}
   if(temServidor){google.script.run.withSuccessHandler(function(d){DADOS=d;desenhar();}).withFailureHandler(function(e){$("#app").innerHTML='<div class="demo">Não consegui ler a planilha: '+esc(e.message)+'</div>';}).getDados();}
   else {DADOS=exemplo();desenhar();}
 }
 
 function desenhar(){
   var d=DADOS, orc=d.orcamentos, ava=d.avaliacoes;
-  if(MODO==="planilha"){var sb=$("#sheet");sb.textContent="Fechar";sb.removeAttribute("target");sb.onclick=function(e){e.preventDefault();google.script.host.close();};}else $("#sheet").href=d.planilha; $("#when").textContent="Atualizado às "+new Date(d.agora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  if(MODO==="planilha"){$("#reload").hidden=true;var sb=$("#sheet");sb.textContent="Fechar";sb.removeAttribute("target");sb.onclick=function(e){e.preventDefault();google.script.host.close();};}else $("#sheet").href=d.planilha; $("#when").textContent="Atualizado às "+new Date(d.agora).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
   var o=orc.filter(noPeriodo), a=ava.filter(noPeriodo);
   var porSit={};d.situacoes.forEach(function(s){porSit[s]=0;});o.forEach(function(x){porSit[x.situacao]=(porSit[x.situacao]||0)+1;});
   var decididos=porSit["Fechado"]+porSit["Não seguiu"], taxa=decididos?Math.round(porSit["Fechado"]/decididos*100):null;
@@ -191,7 +195,7 @@ function desenhar(){
   // pedidos
   var cont={Todos:o.length};d.situacoes.forEach(function(s){cont[s]=porSit[s]||0;});
   var vis=o.filter(function(x){return (FILTRO==="Todos"||x.situacao===FILTRO)&&(!BUSCA||(x.nome+" "+x.titulo+" "+x.email+" "+x.servicos).toLowerCase().indexOf(BUSCA)>=0);}).sort(function(p,q){return (q.data||0)-(p.data||0);});
-  h+='<div class="grid"><section class="card card--12" aria-labelledby="t-ped"><div class="card__h" style="--h:#ecff8a"><h2 id="t-ped">Pedidos de orçamento</h2><p>mude a situação aqui mesmo, ela é salva na planilha</p></div><div class="card__b">'+
+  h+='<div class="grid"><section class="card card--12" aria-labelledby="t-ped"><div class="card__h" style="--h:#ecff8a"><h2 id="t-ped">Pedidos de orçamento</h2><p>'+(SO_LEITURA?'para mudar a situação ou anotar, use as colunas Situação e Anotações da aba Orçamentos':'mude a situação aqui mesmo, ela é salva na planilha')+'</p></div><div class="card__b">'+
      '<div class="toolbar"><div class="tabs">'+["Todos"].concat(d.situacoes).map(function(s){return '<button type="button" data-fil="'+esc(s)+'" aria-pressed="'+(FILTRO===s)+'">'+esc(s)+'<em>'+(cont[s]||0)+'</em></button>';}).join("")+'</div>'+
      '<input class="search" id="busca" type="search" placeholder="Buscar por nome, livro, e-mail…" value="'+esc(BUSCA)+'" aria-label="Buscar pedidos"></div>'+
      '<div class="orders">'+(vis.length?vis.map(pedido).join(""):'<p class="empty">Nenhum pedido com esse filtro.</p>')+'</div></div></section></div>';
@@ -219,10 +223,10 @@ function pedido(x){
     '<div class="order__date">'+dt.getDate()+'<small>'+MESES[dt.getMonth()]+'</small></div>'+
     '<div class="order__main"><h3>'+esc(x.titulo||"(sem título)")+'</h3><p>'+esc(x.nome)+(x.genero?" · "+esc(x.genero):"")+(x.paginas?" · "+esc(x.paginas)+" pág.":"")+'</p>'+
     '<div class="order__chips">'+lista(x.servicos).map(function(s){return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</div></div>'+
-    '<div class="order__side"><select class="sit" aria-label="Situação do pedido" style="--c:'+(SIT_COR[x.situacao]||"#fff")+'">'+DADOS.situacoes.map(function(s){return '<option'+(s===x.situacao?" selected":"")+'>'+esc(s)+'</option>';}).join("")+'</select>'+
+    '<div class="order__side"><select class="sit"'+(SO_LEITURA?' disabled':'')+' aria-label="Situação do pedido" style="--c:'+(SIT_COR[x.situacao]||"#fff")+'">'+DADOS.situacoes.map(function(s){return '<option'+(s===x.situacao?" selected":"")+'>'+esc(s)+'</option>';}).join("")+'</select>'+
     '<div class="order__acts">'+(zap?'<a class="btn btn--sm" href="https://wa.me/'+zap+'" target="_blank" rel="noopener">WhatsApp</a>':'')+(x.email?'<a class="btn btn--sm" href="mailto:'+esc(x.email)+'?subject='+encodeURIComponent("Orçamento: "+(x.titulo||"seu livro"))+'" target="_blank">E-mail</a>':'')+'</div></div></div>'+
     '<details><summary>Ver sobre o livro e anotações</summary><div class="order__more"><div><h4>Sobre o livro</h4><p>'+esc(x.sinopse||"—")+'</p><h4 style="margin-top:10px">Contato</h4><p>'+esc(x.email)+(x.whatsapp?"\n"+esc(x.whatsapp):"")+'</p></div>'+
-    '<div><h4>Anotações da equipe</h4><textarea class="notes" aria-label="Anotações">'+esc(x.anotacoes)+'</textarea><button class="btn btn--sm btn--vio save" type="button" style="margin-top:8px">Salvar anotação</button> <span class="saved">salvo ✓</span></div></div></details></article>';
+    '<div><h4>Anotações da equipe</h4>'+(SO_LEITURA?'<p>'+esc(x.anotacoes||"—")+'</p>':'<textarea class="notes" aria-label="Anotações">'+esc(x.anotacoes)+'</textarea><button class="btn btn--sm btn--vio save" type="button" style="margin-top:8px">Salvar anotação</button> <span class="saved">salvo ✓</span>')+'</div></div></details></article>';
 }
 
 document.addEventListener("click",function(e){

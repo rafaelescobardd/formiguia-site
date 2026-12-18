@@ -17,6 +17,9 @@ function onOpen() {
 function abrirPainel() {
   var t = HtmlService.createTemplateFromFile("Painel");
   t.modo = "planilha";
+  /* Os dados vão junto com a janela: com várias contas Google logadas, o painel
+     não consegue chamar o servidor depois de aberto (erro PERMISSION_DENIED). */
+  t.dadosB64 = Utilities.base64Encode(JSON.stringify(getDados()), Utilities.Charset.UTF_8);
   var html = t.evaluate().setWidth(1500).setHeight(900);
   SpreadsheetApp.getUi().showModalDialog(html, "Painel · Formiguia Editorial");
 }
@@ -24,6 +27,7 @@ function abrirPainel() {
 function doGet() {
   var t = HtmlService.createTemplateFromFile("Painel");
   t.modo = "web";
+  t.dadosB64 = "";
   return t.evaluate()
     .setTitle("Painel · Formiguia Editorial")
     .addMetaTag("viewport", "width=device-width, initial-scale=1")
