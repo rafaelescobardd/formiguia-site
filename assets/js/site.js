@@ -154,3 +154,18 @@
     });
   });
 })();
+
+/* Faixa de lançamento: no celular, mostra só o começo da sinopse até a pessoa pedir o resto. */
+(function () {
+  var syn = document.querySelector(".launch__syn"), btn = document.querySelector(".launch__more");
+  if (!syn || !btn) return;
+  var mq = window.matchMedia("(max-width: 860px)");
+  function sync() {
+    var aberto = btn.getAttribute("aria-expanded") === "true";
+    btn.hidden = !mq.matches || aberto;
+    syn.classList.toggle("is-closed", mq.matches && !aberto);
+  }
+  btn.addEventListener("click", function () { btn.setAttribute("aria-expanded", "true"); sync(); });
+  (mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync));
+  sync();
+})();
