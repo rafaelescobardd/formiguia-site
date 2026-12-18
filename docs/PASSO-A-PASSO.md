@@ -108,6 +108,18 @@ O Gmail gratuito envia até 100 e-mails por dia por script. Cada pedido gasta 1 
 
 Se o app da Web parar de responder, o site não perde pedidos: a pessoa vê um botão para mandar tudo pelo WhatsApp.
 
+### Painel interno
+
+Além da planilha, a Formiguia tem um **painel só dela**: uma página com os números do período, gráficos de pedidos por mês, situação de cada pedido, serviços e gêneros mais pedidos, NPS, notas por aspecto, comentários e depoimentos autorizados.
+
+- Fica no projeto **Formiguia - Painel interno** do Apps Script (código em [`backend/painel/`](../backend/painel/)) e está publicado como app da Web com acesso **Somente eu**: só quem estiver logado como contatoformiguia@gmail.com consegue abrir.
+- Dá para mudar a **Situação** de um pedido e escrever **anotações** direto no painel. Tudo é salvo na planilha.
+- A planilha continua sendo o arquivo de verdade. O painel só lê e escreve nela.
+
+### Para o e-mail automático não cair no spam
+
+O e-mail sai de uma conta @gmail.com gratuita, então os provedores de e-mail tratam com mais desconfiança. O que já foi feito: assunto simples com o título do livro, só uma imagem, versão em texto puro junto, e a mensagem de sucesso do site pede para a pessoa conferir o spam. O que ajuda com o tempo: quando alguém responde ou marca "não é spam", o Gmail aprende. A solução definitiva é um e-mail no próprio domínio (por exemplo contato@formiguia.com.br, com Google Workspace ou Zoho), com as entradas SPF, DKIM e DMARC no registro.br.
+
 ---
 
 ## Parte 3. HTTPS (cadeado)
